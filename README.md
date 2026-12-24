@@ -1,4 +1,27 @@
+<p align="center">
+  <img src="public/yyc3-family.png" alt="YYC³ Family" width="100%" />
+</p>
+
 # YYC³ KTransformers 技术分析
+<!-- yyc3:standard-badges -->
+<p align="center">
+  <a href="https://github.com/YYC-Cube/YYC3-KTransformers/actions/workflows/book-ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/YYC-Cube/YYC3-KTransformers/book-ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/YYC-Cube/YYC3-KTransformers/actions/workflows/deploy-pages.yml"><img src="https://img.shields.io/github/actions/workflow/status/YYC-Cube/YYC3-KTransformers/deploy-pages.yml?branch=main&style=flat-square&label=Pages" alt="Pages"></a>
+  <a href="https://ktransformers.yyc3.top"><img src="https://img.shields.io/badge/site-ktransformers.yyc3.top-00d4ff?style=flat-square&logo=githubpages&logoColor=white" alt="Live Site"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/YYC-Cube/YYC3-KTransformers?style=flat-square" alt="License"></a>
+  <a href="https://github.com/YYC-Cube/YYC3-KTransformers"><img src="https://img.shields.io/github/last-commit/YYC-Cube/YYC3-KTransformers?style=flat-square" alt="Last Commit"></a>
+  <a href="https://github.com/YYC-Cube/YYC3-KTransformers"><img src="https://img.shields.io/github/languages/top/YYC-Cube/YYC3-KTransformers?style=flat-square" alt="Top Language"></a>
+  <a href="https://github.com/YYC-Cube/YYC3-KTransformers"><img src="https://img.shields.io/github/repo-size/YYC-Cube/YYC3-KTransformers?style=flat-square" alt="Repo Size"></a>
+  <a href="package.json"><img src="https://img.shields.io/badge/version-v1.0.0-blue?style=flat-square" alt="Version"></a>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C++">
+  <img src="https://img.shields.io/badge/CUDA-76B900?style=flat-square&logo=nvidia&logoColor=white" alt="CUDA">
+  <img src="https://img.shields.io/badge/mdBook-blue?style=flat-square&logo=markdown&logoColor=white" alt="mdBook">
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/contributions-welcome-orange?style=flat-square" alt="Contributing"></a>
+  <a href="CODE_OF_CONDUCT.md"><img src="https://img.shields.io/badge/code_of_conduct-v2.1-red?style=flat-square" alt="Code of Conduct"></a>
+  <a href="SECURITY.md"><img src="https://img.shields.io/badge/security-policy-blueviolet?style=flat-square" alt="Security"></a>
+</p>
+
 
 > **言启象限 | 语枢未来**
 > **Words Initiate Quadrants, Language Serves as Core for the Future**
@@ -197,6 +220,39 @@ yyc3-ktransformers/
 
 ---
 
+<!-- yyc3:architecture -->
+## 🧭 图标可视化架构
+
+```text
+┌──────────────────────────────────────────────────────────────┐
+│  🖥️ 研究与应用入口  kt-sft/（微调） · kt-kernel/（推理内核）       │
+├──────────────────────────────────────────────────────────────┤
+│  🧠 内核与加速层    C++20 / pybind11 / CUDA / AMX / AVX         │
+├──────────────────────────────────────────────────────────────┤
+│  📚 文档与配置      doc/ · book.toml · 多语言文档 · 配置示例       │
+├──────────────────────────────────────────────────────────────┤
+│  🛠️ 工程流水线      mdBook Deploy · Docker · Kt-Kernel CI · PyPI │
+└──────────────────────────────────────────────────────────────┘
+```
+
+- **推理内核**：`kt-kernel/`（C++20 / 异构加速 / 单测）。
+- **微调栈**：`kt-sft/`（Python 依赖、微调脚本与 README）。
+- **文档站**：`doc/` + 根 `book.toml`，通过 Deploy 工作流构建；`site/` 发布项目门户。
+
+
+<!-- yyc3:dev-docs -->
+## 📚 开发文档
+
+| 文档 | 说明 |
+| --- | --- |
+| [00-项目现状审核报告](docs/yyc3-top-20261224/00-项目现状审核报告.md) | 基线、文档/CI/安全现状审核 |
+| [01-任务规划与节点目标](docs/yyc3-top-20261224/01-任务规划与节点目标.md) | 目标、节点与验收标准 |
+| [02-执行日志与进度跟踪](docs/yyc3-top-20261224/02-执行日志与进度跟踪.md) | 实施记录与验证证据 |
+| [03-总结文档与状态同步](docs/yyc3-top-20261224/03-总结文档与状态同步.md) | 交付总结、残留与交接 |
+
+社区规范：[贡献指南](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md) · [安全政策](SECURITY.md) · [许可证](LICENSE)
+
+
 ## 📄 许可证
 
 本项目技术分析报告遵循 **Apache-2.0** 许可证。
@@ -220,3 +276,10 @@ KTransformers 原项目遵循其原始许可证。
 > **「All things converge in the cloud pivot; Deep stacks ignite a new era of intelligence」**
 
 </div>
+
+---
+
+> ***YanYuCloudCube***
+> *言启象限 | 语枢未来*
+> *Words Initiate Quadrants, Language Serves as Core for Future*
+> *万象归元于云枢 | 深栈智启新纪元*
