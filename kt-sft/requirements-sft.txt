@@ -13,7 +13,7 @@ graphviz==0.20.3
 joblib==1.5.1
 multidict==6.4.4
 multiprocess==0.70.16
-nltk==3.10.3
+nltk==3.10.4
 nvidia-cufile-cu12==1.11.1.6
 pandas==2.2.3
 peft==0.14.0
