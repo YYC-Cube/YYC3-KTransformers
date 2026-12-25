@@ -18,6 +18,11 @@ defaults:
 permissions:
   contents: write
 
+# 同一 ref 的部署串行化：连续 push 时避免两个 run 同时推 gh-pages 互相拒绝
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ${{ matrix.os }}
@@ -42,8 +47,9 @@ jobs:
       #     ci/copy-assets.sh ${{ matrix.os }}
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v3
+        # 仅 ubuntu 矩阵发布：三 OS 并行推同一 gh-pages 会互相被 fetch-first 拒绝（2026-12-24 失败）
         # or || github.ref == 'refs/heads/server_support'
-        if: ${{ github.ref == 'refs/heads/main' }}
+        if: ${{ github.ref == 'refs/heads/main' && matrix.os == 'ubuntu-latest' }}
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./book
